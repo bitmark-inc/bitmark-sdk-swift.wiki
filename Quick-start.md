@@ -35,7 +35,7 @@ To create an asset:
 var asset = Asset() // we will mutating set value later, so it requires var
 try asset.set(name: "Bitmark SDK tutorial")
 try asset.set(metadata: ["author": "Bitmark SDK developers",
-                             "date": "2017-11-15"])
+                         "date": "2017-11-15"])
 ```
 
 ## Issue bitmarks
@@ -52,10 +52,10 @@ For Alice to issue bitmarks for an asset with file, specify the **asset file** a
 
 ```swift
 let (issues, assets) = try alice.issueBitmarks(assetFile: fileURL,
-                                           accessibility: .privateAsset,
-                                            propertyName: "Bitmark SDK developers",
-                                        propertyMetadata: ["author": "Bitmark SDK developers"],
-                                                quantity: 3)
+                                               accessibility: .privateAsset,
+                                               propertyName: "Bitmark SDK developers",
+                                               propertyMetadata: ["author": "Bitmark SDK developers"],
+                                               quantity: 3)
 ```
 
 The one who issues bitmarks is called as `issuer`, also the first owner of a bitmark. The issuer can issue multiple bitmarks for the same asset, thereby creating different properties from the same digital object, which could be seen like limited editions. In this example, there are at most 3 different people who can own the property right to the asset, but currently they all belong to Alice.
