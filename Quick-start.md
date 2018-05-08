@@ -26,7 +26,7 @@ An asset in the Bitmark system is composed of the record registered in the Bitma
 <p align="center">
   <img width="640" src="https://raw.githubusercontent.com/bitmark-inc/bitmark-core-doc/master/Digital%20Asset%20(1).png">
 </p>
-
+<!--
 ### asset record
 The record describes the open information related to an asset: `name` and `metadata`. Each asset record can be uniquely identified by the asset ID, which is derived from the fingerprint of the file by [SHA3-512 hash](https://en.wikipedia.org/wiki/SHA-3). As a means for avoiding data duplication and thereby minimizing blockchain size, **an asset can only be registered once in the Bitmark blockchain**. The account who successfully registers an asset in the blockchain is called as `registrant`.
 
@@ -37,7 +37,7 @@ try asset.set(name: "Bitmark SDK tutorial")
 try asset.set(metadata: ["author": "Bitmark SDK developers",
                          "date": "2017-11-15"])
 ```
-
+-->
 ## Issue bitmarks
 
 ### asset file
