@@ -80,15 +80,6 @@ After the transfer transaction is confirmed, the current owner of the first bitm
   <img width="640" src="https://raw.githubusercontent.com/bitmark-inc/bitmark-core-doc/master/Transfer%20Bitmark%20(1).png">
 </p>
 
-
-## Download an asset file
-
-Use **bitmark ID** to download an asset file.
-
-```swift
-let (filename, data) = try bob.downloadAsset(bitmarkId: bitmarkId)
-```
-
 ## Transfer with 2 signatures
 Similar to normal transfer, transfer with 2 signatures requires both sender and receiver to sign for the transaction. Suppose that Alice want to transfer a bitmark to Bob with 2 signatures transfer.
 
@@ -106,9 +97,10 @@ He can also reject that transfer offer
 try bob.signForTransferOfferAndSubmit(offerId: offerID, action: .reject)
 ```
 
-## Giveaway a bitmark
-Bitmark SDK supports to issue and then transfer the bitmark to a receiver right after it's confirmed. We call it giveaway bitmarks. Giveaway bitmark only accepts 2 signatures transfer.
-To giveaway a bitmark, specify the information for issue the bitmark, and **receiver's account**
+## Give away a bitmark
+Bitmark SDK supports to give away a bitmark, i.e., issue and then transfer the bitmark away from the issuer right after the issuance is confirmed. Giving away a bitmark only accepts 2-signature transfer.
+
+To give away a bitmark, specify the information for issuing a bitmark, plus **receiver's account**
 
 ```swift
 try alice.createAndSubmitGiveawayIssue(assetFile: fileURL,
@@ -119,3 +111,11 @@ try alice.createAndSubmitGiveawayIssue(assetFile: fileURL,
 ```
 
 After the issuance is confirmed, receiver can sign for transfer offer to receive it.
+
+## Download an asset file
+
+Use **bitmark ID** to download an asset file.
+
+```swift
+let (filename, data) = try bob.downloadAsset(bitmarkId: bitmarkId)
+```
