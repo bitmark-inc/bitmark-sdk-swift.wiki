@@ -50,7 +50,7 @@ The registrant can determine the accessibility of an asset, either `public` or `
 | public        | YES        | every one                                |
 | private       | NO         | the issuer and the current bitmark owner |
 
-For Alice to issue bitmarks for an asset with file, specify the **asset file** and **quantity**, i.e., the number of bitmarks:
+For Alice to issue bitmarks for an asset with file:
 
 ```swift
 let (issues, assets) = try alice.issueBitmarks(assetFile: fileURL,
@@ -86,15 +86,19 @@ After the transfer transaction is confirmed, the current owner of the first bitm
 Similar to normal transfer, transfer with 2 signatures requires both sender and receiver to sign for the transaction. Suppose that Alice want to transfer a bitmark to Bob with 2 signatures transfer.
 
 First, Alice needs to create a transfer offer to Bob's bitmark account.
+
 ```swift
 let offferID = try alice.createAndSubmitTransferOffer(bitmarkId: bitmarkId, recipient: bob.accountNumber.string)
 ```
 
 And then, Bob needs to sign for the transfer offer to receive the bitmark
+
 ```swift
 try bob.signForTransferOfferAndSubmit(offerId: offerID, action: .accept)
 ```
+
 He can also reject that transfer offer
+
 ``` swift
 try bob.signForTransferOfferAndSubmit(offerId: offerID, action: .reject)
 ```
@@ -112,7 +116,7 @@ try alice.createAndSubmitGiveawayIssue(assetFile: fileURL,
                                        toAccount: bob.accountNumber.string)
 ```
 
-After the issuance is confirmed, receiver can sign for transfer offer to receive it.
+After the issuance is confirmed, receiver can accept the transfer offer to finish the bitmark transfer on the blockchain.
 
 ## Download an asset file
 
